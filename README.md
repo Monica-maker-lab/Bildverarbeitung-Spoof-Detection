@@ -1,69 +1,81 @@
-# PR03 – Täuschungserkennung mit RGB- und Tiefenbild
+# Face Spoof Detection with RGB and Depth
 
-C++-Praktikumsprojekt zur Analyse von Gesichtsmerkmalen mit einer OAK/DepthAI-Kamera. Das Programm kombiniert ein RGB-Bild mit einem Tiefenbild und berechnet Merkmale, die bei der Unterscheidung zwischen einem realen Gesicht und einem möglichen Präsentationsangriff (z. B. Foto/Display) helfen können.
+C++ application for facial feature analysis using an OAK camera and the DepthAI SDK. The application combines RGB images and depth information to extract visual features that can help distinguish a real face from potential presentation attacks, such as printed photographs or displays.
 
-> **Hinweis:** Dies ist ein Studien-/Praktikumsprojekt und kein produktionsreifes biometrisches Sicherheitssystem. Die CSV-Samples sind kleine Beispieldatensätze; sie belegen keine allgemeine Erkennungsgenauigkeit.
+## Features
 
-## Funktionen im Code
+- Face detection using OpenCV and the YuNet model
+- RGB image processing and facial feature analysis
+- Depth image analysis
+- Combined RGB and depth feature extraction
+- Real-time camera processing
+- Feature measurement and CSV export
+- Sample data collection for further analysis
 
-- RGB- und Depth-Stream über eine DepthAI-Pipeline
-- Gesichtsdetektion mit YuNet (ONNX) und eigener Dekodierung der DNN-Ausgaben
-- Gesichts-Bounding-Box und fünf Landmarken
-- Zuordnung und Auswertung von Tiefenwerten in Gesichtsregionen
-- Merkmalsanalyse, unter anderem Laplacian-Varianz (Schärfe), Tiefenmittelwert/-streuung und Ebenenabweichung
-- Anzeige von RGB- und koloriertem Tiefenbild mit Overlays
-- Messmodus und Speicherung von Messwerten in CSV-Dateien
-- kombinierte Sample-Erfassung für „real“/„fake“ und einfache centroidbasierte Klassifikation
+## Technologies
 
-## Projektstruktur
+- C++
+- OpenCV 4
+- DepthAI SDK
+- OAK Camera
+- CMake
+- YuNet Face Detection Model
+
+## Project Structure
 
 ```text
-.
-├── main.cpp
+Bildverarbeitung-Spoof-Detection/
 ├── CMakeLists.txt
+├── README.md
+├── main.cpp
 ├── face_detection_yunet_2023mar.onnx
-├── pr03_measurements.csv
-├── pr03_combined_samples.csv
-├── .gitignore
-└── README.md
+├── measurements.csv
+└── combined_samples.csv
 ```
 
-## Voraussetzungen
+## Requirements
 
-- C++17-kompatibler Compiler
-- CMake 3.26 oder neuer
-- OpenCV 4 mit `core`, `imgproc`, `highgui` und `dnn`
-- DepthAI C++ SDK / DepthAI Core
-- kompatible OAK-Kamera
-
-Die mitgelieferte CMake-Konfiguration enthält den im Praktikum verwendeten SDK-Pfad `/opt/classroom/depthai`. Passe `CMAKE_PREFIX_PATH` bei einer lokalen Installation gegebenenfalls an.
+- C++ compiler with C++17 support
+- CMake
+- OpenCV
+- DepthAI SDK
+- Compatible OAK camera
+- YuNet ONNX model
 
 ## Build
+
+Configure the project with CMake:
 
 ```bash
 cmake -S . -B build
 cmake --build build
 ```
 
-## Start
+Run the application:
 
 ```bash
-./build/pr03
+./build/spoof_detection
 ```
 
-Das YuNet-Modell wird neben der ausführbaren Datei bzw. über die vom Programm geprüften Modellpfade gesucht. Bei Bedarf kann der Modellpfad als Programmargument übergeben werden.
+The exact configuration may depend on the local installation of OpenCV and DepthAI.
 
-## CSV-Dateien
+## Data Collection
 
-- `pr03_measurements.csv`: Einzelmessungen verschiedener Merkmalsmodi
-- `pr03_combined_samples.csv`: gespeicherte Samples mit Label (`real`/`fake`), Schärfemerkmal und Tiefenstreuung
+The application can save feature measurements and combined samples in CSV format.
 
-Beim Ausführen können weitere Zeilen an die CSV-Dateien angehängt werden.
+- `measurements.csv`: Individual feature measurements
+- `combined_samples.csv`: Combined samples with labels and extracted features
 
-## Technologien
+These datasets can be used for further analysis and experimentation.
 
-`C++17` · `OpenCV` · `DepthAI SDK` · `OAK Camera` · `YuNet / ONNX` · `CMake` · `RGB-D Image Processing`
+## Limitations
 
-## Studienkontext
+This application is an experimental computer vision project and is not a production-ready biometric security system.
 
-Praktikum Bildverarbeitung – Praktikum 3: Täuschungserkennung (Spoof Detection).
+The extracted features may help identify presentation attacks, but they do not guarantee reliable detection in all conditions. The provided sample data is limited and does not establish general detection accuracy.
+
+## Author
+
+Monica
+
+GitHub: https://github.com/Monica-maker-lab
