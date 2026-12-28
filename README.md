@@ -41,7 +41,7 @@ Bildverarbeitung-Spoof-Detection/
 - DepthAI SDK
 - Compatible OAK camera
 - YuNet ONNX model
-
+  
 ## Build
 
 Configure the project with CMake:
