@@ -1,4 +1,4 @@
-#include <algorithm>
+﻿#include <algorithm>
 #include <array>
 #include <chrono>
 #include <cmath>
@@ -604,7 +604,7 @@ void printUsage(const char* executable) {
         << "  size-distance Gesichtsboxhoehe und Abstand\n"
         << "  turn          Tiefendifferenz Nase/Augen: frontal (n), gedreht (t)\n"
         << "  all           Alle Einzelmerkmale gleichzeitig anzeigen\n\n"
-        << "Tasten: q/ESC beenden, s Messzeile in pr03_measurements.csv speichern.\n"
+        << "Tasten: q/ESC beenden, s Messzeile in measurements.csv speichern.\n"
         << "Modellpfad: --model datei.onnx (Standard: face_detection_yunet_2023mar.onnx)\n";
 }
 
@@ -932,7 +932,7 @@ void writeCsvNumber(std::ostream& output, double value) {
 }
 
 bool appendMeasurementCsv(const std::string& mode, const FaceFeatures& features) {
-    const std::string path = "pr03_measurements.csv";
+    const std::string path = "measurements.csv";
     const bool writeHeader = csvFileNeedsHeader(path);
     std::ofstream output(path, std::ios::app);
     if (!output) {
@@ -975,7 +975,7 @@ bool appendMeasurementCsv(const std::string& mode, const FaceFeatures& features)
 }
 
 bool appendCombinedSampleCsv(bool isReal, double sharpness, double depthStd) {
-    const std::string path = "pr03_combined_samples.csv";
+    const std::string path = "combined_samples.csv";
     const bool writeHeader = csvFileNeedsHeader(path);
     std::ofstream output(path, std::ios::app);
     if (!output) {
@@ -1168,7 +1168,7 @@ int main(int argc, char** argv) {
         faceDetector.setPreferableBackend(cv::dnn::DNN_BACKEND_OPENCV);
         faceDetector.setPreferableTarget(cv::dnn::DNN_TARGET_CPU);
 
-        // 2. Bestehende DepthAI-Pipeline aus Praktikum 2 unveraendert aufbauen.
+        // 2. DepthAI-Pipeline initialisieren.
         dai::Pipeline pipeline;
         auto rgbCamera = pipeline.create<dai::node::Camera>()->build(dai::CameraBoardSocket::CAM_A);
         auto leftCamera = pipeline.create<dai::node::Camera>()->build(dai::CameraBoardSocket::CAM_B);
@@ -1347,7 +1347,7 @@ int main(int argc, char** argv) {
 
             // HUD mit dem Messwert des aktuell ausgewaehlten Modus.
             std::vector<std::string> hudLines;
-            hudLines.push_back("PR03 | Modus: " + modeName(options.mode));
+            hudLines.push_back("Spoof Detection | Modus: " + modeName(options.mode));
             hudLines.push_back(faceStatus);
             if (currentFeatures.has_value()) {
                 const FaceFeatures& features = *currentFeatures;
@@ -1388,7 +1388,7 @@ int main(int argc, char** argv) {
 
             cv::Mat depthColor = makeDepthVisualization(depthMm);
             drawDepthOverlays(depthColor, depthOverlays);
-            cv::imshow("RGB - PR03 Merkmalsanalyse", rgbOriginal);
+            cv::imshow("RGB - Gesichtsmerkmalsanalyse", rgbOriginal);
             cv::imshow("Depth - Tiefenbild mit Gesichtsregion", depthColor);
 
             const int key = cv::waitKey(1) & 0xFF;
@@ -1521,3 +1521,4 @@ int main(int argc, char** argv) {
     cv::destroyAllWindows();
     return 0;
 }
+
